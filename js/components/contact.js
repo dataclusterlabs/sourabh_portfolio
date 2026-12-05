@@ -56,16 +56,14 @@ export function initializeContact() {
     });
 }
 
-// Contact messages go to this inbox through FormSubmit (formsubmit.co), a free form-to-email
-// service, so the static site can send mail without a server. The very first message
-// triggers an "Activate Form" email to this address; once that link is clicked, every
-// message is delivered straight to the inbox.
-const CONTACT_INBOX = 'sales@datacluster.ai';
-const FORM_ENDPOINT = `https://formsubmit.co/ajax/${CONTACT_INBOX}`;
+// Contact messages go to the inbox linked to the Web3Forms access key (the hidden
+// "access_key" field in components/contact.html). Web3Forms is a free form-to-email service,
+// so the static site can send mail without a server, and it needs no per-domain activation.
+const FORM_ENDPOINT = 'https://api.web3forms.com/submit';
 
 async function sendMessage(formData) {
-    // Spam trap: real visitors never see or fill the hidden "_honey" field
-    if (formData.get('_honey')) return;
+    // Spam trap: real visitors never see or fill the hidden "botcheck" field
+    if (formData.get('botcheck')) return;
 
     const name = formData.get('name')?.trim();
     const email = formData.get('email')?.trim();
@@ -78,15 +76,14 @@ async function sendMessage(formData) {
             method: 'POST',
             headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
             body: JSON.stringify({
+                access_key: formData.get('access_key'),
                 name,
                 email,
-                subject,
                 message,
-                _replyto: email,                       // "Reply" in the inbox goes to the visitor
+                replyto: email,                        // "Reply" in the inbox goes to the visitor
                 // Sender's name + email in the subject, so Gmail keeps each visitor in their own thread
-                _subject: `Website contact: ${subject} (from ${name}, ${email})`,
-                _template: 'basic',                    // plain email layout instead of a table
-                _captcha: 'false'
+                subject: `Website contact: ${subject} (from ${name}, ${email})`,
+                from_name: 'meetsourabh.com'
             })
         });
     } catch {

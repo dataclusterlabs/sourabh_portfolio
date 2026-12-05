@@ -25,7 +25,9 @@
                 </div>
             </div>
             <!-- JS sends this in the background (js/components/contact.js); action/method are the no-JS fallback -->
-            <form class="contact-form" aria-labelledby="contact-title" action="https://formsubmit.co/sales@datacluster.ai" method="POST">
+            <form class="contact-form" aria-labelledby="contact-title" action="https://api.web3forms.com/submit" method="POST">
+                <!-- Web3Forms access key: tells Web3Forms which inbox gets the messages. It is meant to be public. -->
+                <input type="hidden" name="access_key" value="211f84f1-af01-4a95-bd07-cd1716fd5131">
                 <div class="form-group">
                     <label for="name">Name</label>
                     <input type="text" id="name" name="name" autocomplete="name" required aria-required="true">
@@ -45,7 +47,7 @@
                 <!-- Spam trap: hidden from people and screen readers, bots fill it in -->
                 <div class="hp-field" aria-hidden="true">
                     <label for="hp-honey">Leave this empty</label>
-                    <input type="text" id="hp-honey" name="_honey" tabindex="-1" autocomplete="off">
+                    <input type="text" id="hp-honey" name="botcheck" tabindex="-1" autocomplete="off">
                 </div>
                 <button type="submit" class="btn btn-primary">Send Message</button>
             </form>
