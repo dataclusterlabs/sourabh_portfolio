@@ -30,7 +30,12 @@ export function initializeContact() {
 
         } catch (error) {
             const msg = error?.message || 'Failed to send message. Please try again.';
-            showNotification(msg, 'error');
+            if (error?.isLimit) {
+                // Monthly quota reached: a calm notice, shown longer so it can be read
+                showNotification(msg, 'info', 10000);
+            } else {
+                showNotification(msg, 'error');
+            }
             console.error('Form submission error:', error);
         } finally {
             submitBtn.textContent = originalText;
@@ -60,6 +65,13 @@ export function initializeContact() {
 // "access_key" field in components/contact.html). Web3Forms is a free form-to-email service,
 // so the static site can send mail without a server, and it needs no per-domain activation.
 const FORM_ENDPOINT = 'https://api.web3forms.com/submit';
+
+// The free Web3Forms plan takes 250 messages a month, then refuses new ones until next month.
+// Its exact error text isn't documented, so match on HTTP 429 or limit-style wording.
+const LIMIT_PATTERN = /limit|quota|exceed|monthly|upgrade/i;
+const LIMIT_MESSAGE = "Thank you for reaching out! My inbox has reached its message limit for this month, " +
+    "so I can't receive new messages here right now. Please try again next month, " +
+    "or connect with me on LinkedIn in the meantime.";
 
 async function sendMessage(formData) {
     // Spam trap: real visitors never see or fill the hidden "botcheck" field
@@ -92,6 +104,9 @@ async function sendMessage(formData) {
 
     const data = await res.json().catch(() => ({}));
     if (!res.ok || String(data.success) !== 'true') {
+        if (res.status === 429 || LIMIT_PATTERN.test(data.message || '')) {
+            throw Object.assign(new Error(LIMIT_MESSAGE), { isLimit: true });
+        }
         throw new Error(data.message || 'Failed to send message. Please try again.');
     }
 }
@@ -173,7 +188,7 @@ function trackSocialClick(platform, url) {
     }
 }
 
-function showNotification(message, type = 'info') {
+function showNotification(message, type = 'info', duration = 5000) {
     const notification = document.createElement('div');
     notification.className = `notification notification-${type}`;
     notification.setAttribute('role', type === 'error' ? 'alert' : 'status');
@@ -182,6 +197,8 @@ function showNotification(message, type = 'info') {
         position: fixed;
         top: 20px;
         right: 20px;
+        max-width: min(420px, calc(100vw - 40px));
+        line-height: 1.45;
         padding: 15px 20px;
         border-radius: 5px;
         color: white;
@@ -196,5 +213,5 @@ function showNotification(message, type = 'info') {
     setTimeout(() => {
         notification.style.transform = 'translateX(100%)';
         setTimeout(() => { document.body.removeChild(notification); }, 300);
-    }, 5000);
+    }, duration);
 }
