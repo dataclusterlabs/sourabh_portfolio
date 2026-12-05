@@ -249,6 +249,8 @@ button.hamburger { background: none; border: 0; padding: 6px; }
   transition: border-color .2s ease, transform .2s ease, box-shadow .2s ease;
 }
 .venture-card:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: 0 12px 30px rgba(var(--accent-rgb), .12); }
+.venture-head { display: flex; align-items: center; gap: .75rem; margin-bottom: .15rem; }
+.venture-logo { width: 40px; height: 40px; flex: 0 0 auto; border-radius: 10px; object-fit: contain; }
 .venture-name { font-weight: 800; font-size: 1.15rem; color: var(--text-primary); }
 .venture-tag { font: 600 .75rem/1.3 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
 .venture-desc { color: var(--text-muted); font-size: .92rem; line-height: 1.55; }
