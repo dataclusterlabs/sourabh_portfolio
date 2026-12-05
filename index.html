@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sourabh Yadav — AI Scientist &amp; Founder</title>
+    <meta name="description" content="Sourabh Yadav — founder of Picstry AI and DataCluster Labs. AI scientist with 16 patents in generative AI, computer vision and accessibility.">
+    
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23000'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' dominant-baseline='middle' font-family='Arial,sans-serif' font-weight='700' font-size='28' fill='%2322D3EE'%3ESY%3C/text%3E%3C/svg%3E">
+
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css_pages/pages.css">
+    <link rel="stylesheet" href="book_meeting_service/meeting.css">
+    <!-- Accent colour + computer-vision touches (loaded last so it wins) -->
+    <link rel="stylesheet" href="css/accent.css">
+
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+
+</head>
+<body>
+    <!-- Skip link: first thing keyboard / screen-reader users reach (handled in js/main.js) -->
+    <a href="#content" class="skip-link">Skip to main content</a>
+
+    <!-- Main Container -->
+    <div id="app">
+        <!-- Navigation will be loaded here -->
+        <div id="navigation-container"></div>
+        
+        <!-- Homepage content: the page's main landmark (hidden by the router while a sub-page is open) -->
+        <main id="content" tabindex="-1">
+            <!-- Hero Section will be loaded here -->
+            <div id="hero-container"></div>
+
+            <!-- About Section will be loaded here -->
+            <div id="about-container"></div>
+
+            <!-- Projects Section will be loaded here -->
+            <div id="projects-container"></div>
+
+            <!-- Spotlight (featured posts) Section will be loaded here -->
+            <div id="page-container"></div>
+
+            <!-- Contact Section will be loaded here -->
+            <div id="contact-container"></div>
+
+            <!-- Meeting Section will be loaded here -->
+            <!-- <div id="meeting-container"></div> -->
+        </main>
+
+        <!-- Footer will be loaded here -->
+        <div id="footer-container"></div>
+    </div>
+
+    <!-- JavaScript Files -->
+    <script src="js/componentLoader.js"></script>
+    <script src="js/main.js"></script>
+    <script type="module" src="js/router.js"></script>
+    <script type="module" src="js_pages/pages.js"></script>
+    <script src="book_meeting_service/meeting.js"></script>
+
+    <script>
+    // Smooth-scroll to #meeting after components load
+    (function () {
+        if (location.hash !== '#meeting') return;
+
+        const scrollToMeeting = () => {
+        const el = document.getElementById('meeting');
+        if (el) {
+            el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            return true;
+        }
+        return false;
+        };
+
+        if (scrollToMeeting()) return;
+
+        const obs = new MutationObserver(() => {
+        if (scrollToMeeting()) obs.disconnect();
+        });
+        obs.observe(document.documentElement, { childList: true, subtree: true });
+
+        setTimeout(() => obs.disconnect(), 6000);
+    })();
+    </script>
+
+
+</body>
+</html>
