@@ -234,7 +234,7 @@ button.hamburger { background: none; border: 0; padding: 6px; }
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 1rem;
-  margin: 0 0 1.5rem;
+  margin: 2rem 0 0;
   text-align: left;
 }
 .venture-card {
@@ -536,6 +536,12 @@ button.hamburger { background: none; border: 0; padding: 6px; }
 .consult-card p:last-child { margin: 0; color: var(--text-light); font-size: .92rem; line-height: 1.6; }
 
 /* ---------- About extras ---------- */
+/* Desktop: the photo sits on the left edge, so it lines up with the venture cards and numbers below */
+@media (min-width: 993px) {
+  .about-grid { grid-template-columns: auto minmax(0, 1fr); column-gap: clamp(2rem, 4vw, 4rem); }
+  .profile-wrapper { align-items: flex-start; }
+  .profile-pic img { width: auto; }
+}
 .journey { grid-template-columns: repeat(5, 1fr); }
 .about-actions { display: flex; flex-wrap: wrap; gap: .75rem; }
 /* Flex (not grid) so an incomplete last row sits centred, whatever the number of tiles */
